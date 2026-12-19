@@ -1,0 +1,174 @@
+{
+  "version": 2,
+  "apps": [
+    {
+      "feed": "YOUTUBE_SHORTS",
+      "screens": [
+        {
+          "screen": "FEED",
+          "ids": [
+            "reel_recycler"
+          ]
+        }
+      ],
+      "pager": "reel_recycler",
+      "pagers": [
+        "reel_recycler",
+        "reel_player_underlay"
+      ],
+      "caption": "metapanel"
+    },
+    {
+      "feed": "INSTAGRAM_REELS",
+      "screens": [
+        {
+          "screen": "FRIEND_VIDEO",
+          "ids": [
+            "root_clips_layout",
+            "reply_bar_container"
+          ]
+        },
+        {
+          "screen": "FEED",
+          "ids": [
+            "clips_viewer_view_pager"
+          ]
+        }
+      ],
+      "pager": "clips_viewer_view_pager",
+      "pagers": [
+        "clips_viewer_view_pager",
+        ""
+      ],
+      "caption": "clips_caption_component"
+    }
+  ],
+  "browsers": [
+    {
+      "packageName": "com.android.chrome",
+      "addressBar": "url_bar"
+    },
+    {
+      "packageName": "com.chrome.beta",
+      "addressBar": "url_bar"
+    },
+    {
+      "packageName": "com.sec.android.app.sbrowser",
+      "addressBar": "location_bar_edit_text"
+    },
+    {
+      "packageName": "org.mozilla.firefox",
+      "addressBar": "mozac_browser_toolbar_url_view"
+    },
+    {
+      "packageName": "com.microsoft.emmx",
+      "addressBar": "url_bar"
+    },
+    {
+      "packageName": "com.brave.browser",
+      "addressBar": "url_bar"
+    }
+  ],
+  "websites": [
+    {
+      "app": "com.instagram.android",
+      "domains": [
+        "instagram.com"
+      ],
+      "feed": "INSTAGRAM_REELS",
+      "feedPaths": [
+        "/reels/",
+        "/reel/"
+      ]
+    },
+    {
+      "app": "com.google.android.youtube",
+      "domains": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "feed": "YOUTUBE_SHORTS",
+      "feedPaths": [
+        "/shorts/"
+      ]
+    },
+    {
+      "app": "com.zhiliaoapp.musically",
+      "domains": [
+        "tiktok.com"
+      ]
+    },
+    {
+      "app": "com.ss.android.ugc.trill",
+      "domains": [
+        "tiktok.com"
+      ]
+    },
+    {
+      "app": "com.facebook.katana",
+      "domains": [
+        "facebook.com",
+        "fb.com",
+        "fb.watch"
+      ]
+    },
+    {
+      "app": "com.snapchat.android",
+      "domains": [
+        "snapchat.com"
+      ]
+    },
+    {
+      "app": "com.twitter.android",
+      "domains": [
+        "x.com",
+        "twitter.com"
+      ]
+    },
+    {
+      "app": "com.reddit.frontpage",
+      "domains": [
+        "reddit.com",
+        "redd.it"
+      ]
+    },
+    {
+      "app": "com.pinterest",
+      "domains": [
+        "pinterest.com",
+        "pin.it"
+      ]
+    },
+    {
+      "app": "com.netflix.mediaclient",
+      "domains": [
+        "netflix.com"
+      ]
+    },
+    {
+      "app": "tv.twitch.android.app",
+      "domains": [
+        "twitch.tv"
+      ]
+    },
+    {
+      "app": "com.linkedin.android",
+      "domains": [
+        "linkedin.com"
+      ]
+    },
+    {
+      "app": "com.instagram.barcelona",
+      "domains": [
+        "threads.com",
+        "threads.net"
+      ]
+    },
+    {
+      "app": "com.tumblr",
+      "domains": [
+        "tumblr.com"
+      ]
+    }
+  ]
+}
