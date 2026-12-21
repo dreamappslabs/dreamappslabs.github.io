@@ -32,17 +32,6 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/app_icon_512.png">
     <meta name="theme-color" content="#05070d">
     <meta name="apple-mobile-web-app-title" content="Dream Apps Labs">
-    <script>
-        // Theme: saved choice, else the phone/computer setting
-        (function () {
-            var t = null;
-            try { t = localStorage.getItem('theme'); } catch (e) {}
-            if (t !== 'light' && t !== 'dark') {
-                t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-            }
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,23 +52,8 @@
             --green: #34d399;
             --radius: 20px;
             --glow: rgba(56, 189, 248, 0.12);
-            color-scheme: dark;
         }
 
-        [data-theme="light"] {
-            --bg: #f6f7fb;
-            --surface: #ffffff;
-            --surface-2: #eef1f6;
-            --border: rgba(15, 23, 42, 0.09);
-            --border-strong: rgba(15, 23, 42, 0.2);
-            --text: #0f172a;
-            --text-2: #475569;
-            --text-3: #64748b;
-            --accent: #0284c7;
-            --green: #059669;
-            --glow: rgba(56, 189, 248, 0.18);
-            color-scheme: light;
-        }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -147,28 +121,6 @@
 
         nav a:hover { color: var(--text); }
 
-        .theme-toggle {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: transparent;
-            color: var(--text);
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
-
-        .theme-toggle:hover { border-color: var(--text-3); }
-
-        .theme-toggle svg { width: 18px; height: 18px; }
-
-        .theme-toggle .sun { display: none; }
-
-        [data-theme="dark"] .theme-toggle .sun { display: block; }
-
-        [data-theme="dark"] .theme-toggle .moon { display: none; }
 
         /* Buttons */
         .btn {
@@ -505,6 +457,8 @@
             .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="assets/theme.css">
+    <script src="assets/theme.js"></script>
 </head>
 <body>
     <div class="container">
@@ -736,12 +690,5 @@
         </footer>
 
     </div>
-    <script>
-        document.getElementById('themeToggle').addEventListener('click', function () {
-            var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', next);
-            try { localStorage.setItem('theme', next); } catch (e) {}
-        });
-    </script>
 </body>
 </html>
