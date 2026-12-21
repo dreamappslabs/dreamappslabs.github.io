@@ -1,0 +1,123 @@
+/* Light / dark mode: toggle button and light colours for every page.
+   html[data-theme] beats each page's own :root, so this file can load anywhere. */
+
+html[data-theme="dark"] { color-scheme: dark; --tt-border: rgba(255, 255, 255, 0.18); --tt-hover: rgba(255, 255, 255, 0.4); --tt-fg: #f1f5f9; --tt-bg: rgba(13, 17, 28, 0.85); }
+html[data-theme="light"] { color-scheme: light; --tt-border: rgba(15, 23, 42, 0.2); --tt-hover: rgba(15, 23, 42, 0.45); --tt-fg: #0f172a; --tt-bg: rgba(255, 255, 255, 0.9); }
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--tt-border);
+    background: transparent;
+    color: var(--tt-fg);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--tt-hover); }
+.theme-toggle svg { width: 18px; height: 18px; }
+html[data-theme="light"] .theme-toggle .sun,
+html[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+.theme-toggle-floating {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: var(--tt-bg);
+    backdrop-filter: blur(8px);
+}
+
+/* Shared light palette (homepage, blog, policy pages each read some of these) */
+html[data-theme="light"] {
+    /* homepage */
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f6;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.2);
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --accent: #0369a1;
+    --green: #059669;
+    --glow: rgba(56, 189, 248, 0.18);
+    /* blog */
+    --bg-color: #f6f7fb;
+    --bg-surface: rgba(255, 255, 255, 0.9);
+    --bg-surface-elevated: #ffffff;
+    --bg-surface-hover: #eef1f6;
+    --grid-color: rgba(15, 23, 42, 0.04);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-green: #059669;
+    --accent-emerald: #059669;
+    --accent-blue: #0284c7;
+    --accent-purple: #4f46e5;
+    --accent-amber: #b45309;
+    --accent-rose: #e11d48;
+    --card-border: rgba(15, 23, 42, 0.1);
+    --card-border-glow: rgba(2, 132, 199, 0.3);
+    --glow-color: rgba(56, 189, 248, 0.12);
+    /* policy pages */
+    --card-bg: #ffffff;
+    --accent-glow: rgba(2, 132, 199, 0.08);
+    --border-color: rgba(15, 23, 42, 0.1);
+    --neon-blue: #1d4ed8;
+    --neon-green: #047857;
+}
+
+/* ---- Blog: colours the blog CSS sets directly ---- */
+html[data-theme="light"] header.site-header { background: rgba(255, 255, 255, 0.85); box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08); }
+html[data-theme="light"] .logo,
+html[data-theme="light"] .article-title,
+html[data-theme="light"] .article-content h2,
+html[data-theme="light"] .article-content strong,
+html[data-theme="light"] .comparison-table th,
+html[data-theme="light"] .download-cta-text h3,
+html[data-theme="light"] .faq-title,
+html[data-theme="light"] .faq-question,
+html[data-theme="light"] .author-bio-details h4,
+html[data-theme="light"] .related-posts-title,
+html[data-theme="light"] .blog-card-title,
+html[data-theme="light"] .blog-hub-hero h1,
+html[data-theme="light"] .featured-card-title { color: var(--text-primary); }
+html[data-theme="light"] [style*="color: #ffffff"] { color: var(--text-primary) !important; }
+html[data-theme="light"] .header-btn { background: rgba(15, 23, 42, 0.05); }
+html[data-theme="light"] .header-btn:hover { background: rgba(15, 23, 42, 0.1); border-color: rgba(15, 23, 42, 0.2); }
+html[data-theme="light"] .toc-box,
+html[data-theme="light"] .callout,
+html[data-theme="light"] .table-wrapper,
+html[data-theme="light"] .download-cta-card,
+html[data-theme="light"] .featured-article-card { background: #ffffff; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); }
+html[data-theme="light"] .article-featured-image,
+html[data-theme="light"] .article-image-box img { background: #eef1f6; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); }
+html[data-theme="light"] .comparison-table th { background: #eef1f6; border-bottom-color: rgba(15, 23, 42, 0.12); }
+html[data-theme="light"] .comparison-table td { border-bottom-color: rgba(15, 23, 42, 0.08); }
+html[data-theme="light"] .comparison-table tr:hover td { background: rgba(15, 23, 42, 0.03); }
+html[data-theme="light"] .article-content h2 { border-bottom-color: rgba(15, 23, 42, 0.1); }
+html[data-theme="light"] .blog-card-footer { border-top-color: rgba(15, 23, 42, 0.08); }
+html[data-theme="light"] .btn-playstore { background: #0f172a; color: #ffffff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15); }
+html[data-theme="light"] .faq-card:hover { border-color: rgba(15, 23, 42, 0.2); }
+html[data-theme="light"] .blog-card:hover { box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1); }
+html[data-theme="light"] .blog-card-img,
+html[data-theme="light"] .featured-card-img { background: #eef1f6; }
+html[data-theme="light"] .article-content { color: #1e293b; }
+html[data-theme="light"] .article-content h3 { color: var(--text-primary); }
+html[data-theme="light"] .article-content li { color: #334155; }
+/* Play button inside an article: the article link colour was winning over the button's own colour */
+.article-content a.btn-playstore { color: #030712; text-decoration: none; }
+html[data-theme="light"] .article-content a.btn-playstore { color: #ffffff; }
+/* code blocks stay dark in both modes */
+
+/* ---- Policy pages (body.policy-page) ---- */
+html[data-theme="light"] .policy-page .container > header h1 { background: linear-gradient(135deg, #0f172a 40%, #475569 100%); -webkit-background-clip: text; background-clip: text; }
+html[data-theme="light"] .policy-page h2 { color: var(--text-primary); }
+html[data-theme="light"] .policy-page .card { box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06); }
+html[data-theme="light"] .policy-page .card::before { background: linear-gradient(135deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.02)); }
+html[data-theme="light"] .policy-page a:hover { color: var(--text-primary); }
