@@ -3,1331 +3,683 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dream Apps Labs | Privacy-First Utility Studio</title>
-    <meta name="description" content="Dream Apps Labs is an independent mobile studio crafting beautiful, high-utility Android apps, including Smart Money AI, an offline expense tracker built with zero-cloud telemetry and on-device intelligence.">
+    <title>Dream Apps Labs | Private, Simple Android Apps</title>
+    <meta name="description" content="Dream Apps Labs is an independent studio making private, simple Android apps: Smart Money AI, an offline expense tracker, and Ascend, a private quit-porn streak tracker. No accounts, your data stays on your phone.">
     <link rel="canonical" href="https://dreamappslabs.space/">
-    
-    <!-- Open Graph / Social Sharing (WhatsApp, Telegram, Discord, LinkedIn, iMessage) -->
+
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:site_name" content="Dream Apps Labs">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dreamappslabs.space/">
-    <meta property="og:title" content="Dream Apps Labs — Privacy-First Mobile Utility Studio">
-    <meta property="og:description" content="Discover beautiful, high-utility Android apps from Dream Apps Labs, including Smart Money AI, the offline expense tracker built with zero cloud telemetry.">
+    <meta property="og:title" content="Dream Apps Labs: Private, Simple Android Apps">
+    <meta property="og:description" content="Smart Money AI, the offline expense tracker, and Ascend, the private streak tracker. No accounts, your data stays on your phone.">
     <meta property="og:image" content="https://dreamappslabs.space/assets/og_banner_1200x630.png">
     <meta property="og:image:secure_url" content="https://dreamappslabs.space/assets/og_banner_1200x630.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dream Apps Labs — Studio Logo and Smart Money AI Showcase">
+    <meta property="og:image:alt" content="Dream Apps Labs">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dream Apps Labs — Privacy-First Mobile Utility Studio">
-    <meta name="twitter:description" content="Discover beautiful, high-utility Android apps from Dream Apps Labs, including Smart Money AI, the offline expense tracker built with zero cloud telemetry.">
+    <meta name="twitter:title" content="Dream Apps Labs: Private, Simple Android Apps">
+    <meta name="twitter:description" content="Smart Money AI, the offline expense tracker, and Ascend, the private streak tracker. No accounts, your data stays on your phone.">
     <meta name="twitter:image" content="https://dreamappslabs.space/assets/og_banner_1200x630.png">
 
-    <!-- Favicons & App Icons for Browser Tabs & Mobile Home Screens -->
+    <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/app_icon_512.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/app_icon_512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/app_icon_512.png">
-    <meta name="theme-color" content="#030712">
+    <meta name="theme-color" content="#05070d">
     <meta name="apple-mobile-web-app-title" content="Dream Apps Labs">
 
-    <!-- Premium Google Fonts -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-color: #030712;
-            --bg-surface: rgba(15, 23, 42, 0.65);
-            --bg-surface-hover: rgba(30, 41, 59, 0.7);
-            --grid-color: rgba(255, 255, 255, 0.035);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --accent-green: #10b981;
-            --accent-emerald: #00ff87;
-            --accent-blue: #38bdf8;
-            --accent-purple: #818cf8;
-            --accent-amber: #fbbf24;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-border-glow: rgba(56, 189, 248, 0.3);
-            --glow-color: rgba(56, 189, 248, 0.15);
+            --bg: #05070d;
+            --surface: #0d111c;
+            --surface-2: #121827;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f1f5f9;
+            --text-2: #a3adbd;
+            --text-3: #6b7586;
+            --accent: #38bdf8;
+            --green: #34d399;
+            --radius: 20px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
-                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-            background-size: 100% 100%, 48px 48px, 48px 48px;
-            color: var(--text-primary);
-            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
-            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 70%);
+            background-repeat: no-repeat;
         }
 
-        /* Ambient Glowing Background Meshes */
-        .ambient-glow-1 {
-            position: absolute;
-            top: -200px;
-            right: -100px;
-            width: 650px;
-            height: 650px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(0, 0, 0, 0) 70%);
-            z-index: -1;
-            filter: blur(100px);
-            pointer-events: none;
-        }
-
-        .ambient-glow-2 {
-            position: absolute;
-            top: 700px;
-            left: -150px;
-            width: 700px;
-            height: 700px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 255, 135, 0.09) 0%, rgba(0, 0, 0, 0) 70%);
-            z-index: -1;
-            filter: blur(100px);
-            pointer-events: none;
-        }
-
-        .ambient-glow-3 {
-            position: absolute;
-            bottom: 300px;
-            right: -100px;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(129, 140, 248, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
-            z-index: -1;
-            filter: blur(100px);
-            pointer-events: none;
-        }
+        a { color: inherit; }
 
         .container {
-            max-width: 1180px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 24px;
-            position: relative;
+            padding: 0 24px;
         }
 
-        /* Modern Navigation */
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+
+        /* Header */
         header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 16px 24px;
-            margin-bottom: 48px;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            border-radius: 100px;
-            position: sticky;
-            top: 20px;
-            z-index: 100;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+            justify-content: space-between;
+            padding: 24px 0;
         }
 
-        .brand-container {
+        .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
         }
 
-        .brand-icon {
-            width: 36px;
-            height: 36px;
+        .brand-mark {
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #00ff87 0%, #38bdf8 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #030712;
-            font-size: 1.1rem;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #05070d;
             font-weight: 800;
-            box-shadow: 0 0 16px rgba(0, 255, 135, 0.35);
+            font-size: 1rem;
         }
 
-        .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #ffffff;
-        }
+        nav { display: flex; gap: 28px; align-items: center; }
 
-        .logo span {
-            background: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
+        nav a {
             text-decoration: none;
+            color: var(--text-2);
             font-size: 0.95rem;
             font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .header-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-primary);
-            border: 1px solid var(--card-border);
-            padding: 8px 18px;
-            border-radius: 100px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .header-btn:hover {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-1px);
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 60px 0 60px 0;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .tagline {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--accent-emerald);
-            background: rgba(0, 255, 135, 0.08);
-            border: 1px solid rgba(0, 255, 135, 0.25);
-            padding: 6px 18px;
-            border-radius: 100px;
-            margin-bottom: 24px;
-        }
-
-        .tagline .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent-emerald);
-            box-shadow: 0 0 10px var(--accent-emerald);
-            animation: pulse 2s infinite ease-in-out;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.9); opacity: 0.7; }
-            50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px var(--accent-emerald); }
-            100% { transform: scale(0.9); opacity: 0.7; }
-        }
-
-        h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.8rem;
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; letter-spacing: -1px; }
-            .nav-links { display: none; }
-            header { border-radius: 20px; }
-        }
-
-        .hero-desc {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 760px;
-            margin: 0 auto 36px auto;
-            font-weight: 400;
-        }
-
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 48px;
-        }
-
-        /* Buttons */
-        .btn {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 600;
-            font-size: 0.98rem;
-            padding: 13px 28px;
-            border-radius: 14px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00ff87 0%, #38bdf8 100%);
-            color: #030712;
-            font-weight: 700;
-            border: none;
-            box-shadow: 0 4px 20px rgba(0, 255, 135, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-primary);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(8px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .btn-playstore {
-            background: #ffffff;
-            color: #030712;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 9px 22px;
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-playstore:hover {
-            background: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3), 0 0 20px rgba(56, 189, 248, 0.3);
-        }
-
-        .btn-playstore svg {
-            flex-shrink: 0;
-        }
-
-        /* Trust Grid Badges */
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            max-width: 960px;
-            margin: 0 auto;
-        }
-
-        .trust-item {
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            backdrop-filter: blur(10px);
-            transition: all 0.2s ease;
-        }
-
-        .trust-item:hover {
-            border-color: rgba(255, 255, 255, 0.18);
-            background: rgba(15, 23, 42, 0.8);
-            transform: translateY(-2px);
-        }
-
-        .trust-icon {
-            font-size: 1.4rem;
-        }
-
-        .trust-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-
-        .trust-value {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        /* Section Headings */
-        .section-header {
-            margin: 80px 0 32px 0;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            max-width: 640px;
-            margin-top: 6px;
-        }
-
-        /* Apps Ecosystem Section */
-        .app-spotlight-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            padding: 40px;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.5);
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 32px;
-            transition: all 0.3s ease;
-        }
-
-        .app-spotlight-card:hover {
-            border-color: var(--card-border-glow);
-            box-shadow: 0 20px 60px -10px var(--glow-color);
-        }
-
-        .app-hero-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 28px;
-        }
-
-        .app-branding {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            object-fit: cover;
-        }
-
-        .app-title-group h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .status-badge-active {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--accent-emerald);
-            background: rgba(0, 255, 135, 0.1);
-            border: 1px solid rgba(0, 255, 135, 0.25);
-            padding: 4px 12px;
-            border-radius: 100px;
-        }
-
-        .status-badge-pipeline {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--accent-amber);
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.25);
-            padding: 4px 12px;
-            border-radius: 100px;
-        }
-
-        .feature-banner-wrapper {
-            margin: 20px 0 28px 0;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-            background: #000;
-            position: relative;
-        }
-
-        .feature-banner {
-            width: 100%;
-            height: auto;
-            max-height: 440px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .feature-banner-wrapper:hover .feature-banner {
-            transform: scale(1.015);
-        }
-
-        .app-pitch {
-            font-size: 1.1rem;
-            color: #e2e8f0;
-            max-width: 900px;
-            margin-bottom: 24px;
-            line-height: 1.7;
-        }
-
-        /* Screenshot Showcases */
-        .screenshots-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin: 28px 0;
-        }
-
-        .screenshot-card {
-            background: rgba(10, 15, 30, 0.6);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 18px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .screenshot-card:hover {
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-4px);
-        }
-
-        .screenshot-img {
-            width: 100%;
-            max-width: 320px;
-            height: auto;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            display: inline-block;
-        }
-
-        .screenshot-caption {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        /* Pipeline Apps Grid */
-        .pipeline-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .pipeline-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 22px;
-            padding: 30px;
-            backdrop-filter: blur(12px);
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .pipeline-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.2);
-            background: var(--bg-surface-hover);
-        }
-
-        .pipeline-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 18px;
-        }
-
-        .pipeline-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-        }
-
-        .pipeline-card h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-
-        .pipeline-desc {
-            color: var(--text-secondary);
-            font-size: 0.96rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .tag-pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* Pillars 4-grid */
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            margin-bottom: 60px;
-        }
-
-        .pillar-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 22px;
-            padding: 30px;
-            backdrop-filter: blur(12px);
-            transition: all 0.25s ease;
-            position: relative;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.2);
-            background: var(--bg-surface-hover);
-        }
-
-        .pillar-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-
-        .pillar-card h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
-
-        .pillar-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Studio Mission Banner */
-        .studio-banner {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 24px;
-            margin-bottom: 60px;
-        }
-
-        .studio-banner h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .studio-banner p {
-            color: var(--text-secondary);
-            max-width: 650px;
-            font-size: 1.05rem;
-        }
-
-        /* Merchant Compliance Box */
-        .compliance-section {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 36px 40px;
-            margin-bottom: 80px;
-            backdrop-filter: blur(12px);
-        }
-
-        .compliance-section h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: #ffffff;
-        }
-
-        .compliance-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--card-border);
-        }
-
-        .compliance-item {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        .compliance-item strong {
-            color: #ffffff;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--card-border);
-            padding: 48px 0 32px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            flex-wrap: wrap;
-            gap: 24px;
-        }
-
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 28px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-primary);
-        }
-
-        /* Monospace badges */
-        .mono-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3px 8px;
-            border-radius: 6px;
-            color: var(--text-secondary);
-        }
-
-        /* Blog Preview Showcase Section */
-        .blog-preview-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-bottom: 60px;
-        }
-
-        .blog-preview-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            overflow: hidden;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.25s ease;
-            backdrop-filter: blur(12px);
-        }
-
-        .blog-preview-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--card-border-glow);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-        }
-
-        .blog-preview-img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            background: #090d16;
-        }
-
-        .blog-preview-body {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .blog-preview-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .blog-pill-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: rgba(0, 255, 135, 0.1);
-            color: var(--accent-emerald);
-            border: 1px solid rgba(0, 255, 135, 0.25);
-        }
-
-        .blog-preview-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.35;
-            margin-bottom: 10px;
-        }
-
-        .blog-preview-desc {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            line-height: 1.6;
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .blog-preview-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding-top: 14px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .blog-read-btn {
-            color: var(--accent-blue);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
             transition: color 0.2s;
         }
 
-        .blog-preview-card:hover .blog-read-btn {
-            color: var(--accent-emerald);
+        nav a:hover { color: var(--text); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: transform 0.15s, background 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-primary { background: var(--text); color: #05070d; }
+
+        .btn-ghost { border: 1px solid var(--border-strong); color: var(--text); }
+
+        .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.35); }
+
+        .btn-play {
+            background: #000;
+            border: 1px solid var(--border-strong);
+            color: #fff;
+            padding: 9px 18px;
+        }
+
+        .btn-play:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+        .btn-play small {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.8;
+            line-height: 1.1;
+        }
+
+        .btn-play strong { display: block; font-size: 1.05rem; line-height: 1.2; }
+
+        /* Hero */
+        .hero { padding: 96px 0 72px; max-width: 760px; }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-2);
+            max-width: 600px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* Sections */
+        section { padding: 56px 0; }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .section-head h2 { font-size: 2rem; font-weight: 700; }
+
+        .section-head p { color: var(--text-2); margin-top: 6px; }
+
+        .link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .link:hover { text-decoration: underline; }
+
+        /* App cards */
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .app-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s;
+        }
+
+        .app-card:hover { border-color: var(--border-strong); }
+
+        .app-banner {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1024 / 500;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-body {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .app-title { display: flex; align-items: center; gap: 14px; }
+
+        .app-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .app-title h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+
+        .app-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-3);
+        }
+
+        .live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .live::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .app-pitch { color: var(--text-2); }
+
+        .points { list-style: none; display: grid; gap: 8px; }
+
+        .points li {
+            display: flex;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .points li::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+        .app-actions {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 6px;
+        }
+
+        .app-actions .link { color: var(--text-2); font-weight: 500; }
+
+        /* Promise strip */
+        .promise {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 0;
+        }
+
+        .promise div { display: flex; gap: 14px; }
+
+        .promise .icon { font-size: 1.4rem; line-height: 1.4; }
+
+        .promise h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+
+        .promise p { color: var(--text-2); font-size: 0.92rem; }
+
+        /* Coming next */
+        .next {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .next-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .next-item .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .next-item .emoji { font-size: 1.4rem; }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-3);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 3px 10px;
+        }
+
+        .next-item h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+
+        .next-item p { color: var(--text-2); font-size: 0.9rem; }
+
+        /* Blog */
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .post {
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .post:hover { border-color: var(--border-strong); }
+
+        .post img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post-body { padding: 20px; }
+
+        .post-meta { font-size: 0.8rem; color: var(--text-3); margin-bottom: 8px; }
+
+        .post h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+
+        /* Footer */
+        footer {
+            margin-top: 56px;
+            border-top: 1px solid var(--border);
+            padding: 48px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+            gap: 32px;
+        }
+
+        .footer-grid h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 14px;
+        }
+
+        .footer-grid ul { list-style: none; display: grid; gap: 8px; }
+
+        .footer-grid a {
+            color: var(--text-2);
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .footer-grid a:hover { color: var(--text); }
+
+        .footer-grid p, .footer-grid li { color: var(--text-2); font-size: 0.92rem; }
+
+        .footer-note {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-3);
+            font-size: 0.82rem;
+            display: grid;
+            gap: 8px;
+        }
+
+        .footer-note a { color: var(--text-2); }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .apps, .posts, .next, .promise { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            nav a:not(.nav-contact) { display: none; }
+            .hero { padding: 56px 0 40px; }
+            .app-body { padding: 22px; }
+            .section-head { flex-direction: column; align-items: flex-start; }
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-
-    <div class="ambient-glow-1"></div>
-    <div class="ambient-glow-2"></div>
-    <div class="ambient-glow-3"></div>
-
     <div class="container">
-        
-        <!-- Header Navigation -->
+
         <header>
-            <a href="#" class="brand-container">
-                <div class="brand-icon">⚡</div>
-                <div class="logo">Dream Apps<span> Labs</span></div>
+            <a href="./" class="brand">
+                <span class="brand-mark">D</span>
+                <span>Dream Apps Labs</span>
             </a>
-
-            <nav class="nav-links">
-                <a href="#apps">Applications</a>
+            <nav>
+                <a href="#apps">Apps</a>
                 <a href="blog/">Blog</a>
-                <a href="#pipeline">In Development</a>
-                <a href="#philosophy">Privacy Philosophy</a>
-                <a href="#compliance">Legal & Contact</a>
-                <a href="policy/smart-money/privacy-policy.html">Privacy Policy</a>
+                <a href="#compliance" class="nav-contact">Contact</a>
             </nav>
-
-            <a href="mailto:dreamapps1947@gmail.com" class="header-btn">
-                <span>Contact Studio</span>
-                <span>→</span>
-            </a>
         </header>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="tagline">
-                <span class="pulse-dot"></span>
-                <span>Independent Mobile Software Studio</span>
-            </div>
-            <h1>Building beautiful,<br>private utility tools.</h1>
-            <p class="hero-desc">
-                Dream Apps Labs creates focused, high-utility Android applications that never ask you to create an account.
-                Our flagship, Smart Money AI, runs 100% on-device with zero cloud telemetry and complete user data sovereignty.
-            </p>
-
+        <div class="hero">
+            <span class="eyebrow">Independent Android studio</span>
+            <h1>Simple apps that respect your privacy.</h1>
+            <p>No accounts and no sign-ups. Your data stays on your phone. Two apps are live on Google Play, with more on the way.</p>
             <div class="hero-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.expensemanagerai" target="_blank" rel="noopener noreferrer" class="btn btn-playstore">
-                    <svg width="22" height="22" viewBox="0 0 512 512">
-                        <path fill="#4285F4" d="M32.5 13.7c-4.4 4.7-7 11.5-7 19.8v445c0 8.3 2.6 15.1 7 19.8l232-242.3L32.5 13.7z"/>
-                        <path fill="#FBBC04" d="M336.8 322.2l-72.3-73.9 72.3-73.9 83.2 47.4c23.7 13.5 23.7 35.6 0 49.1l-83.2 47.4z"/>
-                        <path fill="#EA4335" d="M336.8 322.2L264.5 248.3 32.5 498.3c7.8 8.3 20.6 9.3 34.6 1.4l269.7-177.5z"/>
-                        <path fill="#34A853" d="M336.8 174.4L67.1 22.3c-14-7.9-26.8-6.9-34.6 1.4l232 224.6 72.3-73.9z"/>
-                    </svg>
-                    <div style="text-align: left; line-height: 1.15;">
-                        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; display: block; font-weight: 600;">GET IT ON</span>
-                        <span style="font-size: 1.05rem; font-weight: 800;">Google Play</span>
-                    </div>
-                </a>
-                <a href="#apps" class="btn btn-secondary">
-                    <span>⚡ Explore Apps Suite</span>
-                </a>
+                <a href="#apps" class="btn btn-primary">See our apps</a>
+                <a href="mailto:dreamapps1947@gmail.com" class="btn btn-ghost">Get in touch</a>
             </div>
-
-            <!-- Trust / Signal Badges (Smart Money AI) -->
-            <p style="margin: 0 0 12px; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;">Smart Money AI at a glance</p>
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <div class="trust-icon">🧠</div>
-                    <div>
-                        <div class="trust-label">Intelligence</div>
-                        <div class="trust-value">100% On-Device</div>
-                    </div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">🛡️</div>
-                    <div>
-                        <div class="trust-label">Cloud Servers</div>
-                        <div class="trust-value">Zero Telemetry</div>
-                    </div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">🔐</div>
-                    <div>
-                        <div class="trust-label">Security</div>
-                        <div class="trust-value">AES-256 Storage</div>
-                    </div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">✨</div>
-                    <div>
-                        <div class="trust-label">Design Standard</div>
-                        <div class="trust-value">OLED Visual Luxury</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Apps Suite Section -->
-        <div id="apps" class="section-header">
-            <div>
-                <h2 class="section-title">Applications Suite</h2>
-                <p class="section-subtitle">Dedicated utility tools crafted to empower your daily workflows without monitoring them.</p>
-            </div>
-            <span class="mono-pill">Dream Apps Labs Suite</span>
         </div>
 
-        <!-- Flagship: Smart Money AI -->
-        <section class="app-spotlight-card">
-            <div class="app-hero-header">
-                <div class="app-branding">
-                    <img src="assets/app_icon_512.png" alt="Smart Money AI Icon" class="app-icon">
-                    <div class="app-title-group">
-                        <h3>Smart Money AI</h3>
-                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                            <span class="status-badge-active">● Active Release v2.0</span>
-                            <span class="mono-pill">Android 12+ (API 31-35)</span>
-                            <span class="mono-pill">Personal Finance</span>
+        <section id="apps">
+            <div class="section-head">
+                <div>
+                    <h2>Our apps</h2>
+                    <p>Free to download on Google Play.</p>
+                </div>
+            </div>
+
+            <div class="apps">
+
+                <!-- Smart Money AI -->
+                <article class="app-card">
+                    <img src="assets/feature_graphic_1024x500.png" alt="Smart Money AI" class="app-banner" loading="lazy">
+                    <div class="app-body">
+                        <div class="app-title">
+                            <img src="assets/app_icon_512.png" alt="" class="app-icon">
+                            <div>
+                                <h3>Smart Money AI</h3>
+                                <div class="app-meta"><span class="live">Live</span><span>·</span><span>Personal finance</span></div>
+                            </div>
+                        </div>
+                        <p class="app-pitch">An offline expense tracker for India. It reads bank SMS on your phone and sorts your spending with on-device AI.</p>
+                        <ul class="points">
+                            <li>Works offline, no account needed</li>
+                            <li>On-device AI sorts every expense</li>
+                            <li>Encrypted backup to your own Google Drive</li>
+                        </ul>
+                        <div class="app-actions">
+                            <a href="https://play.google.com/store/apps/details?id=com.expensemanagerai" target="_blank" rel="noopener noreferrer" class="btn btn-play">
+                                <svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">
+                                    <path fill="#4285F4" d="M32.5 13.7c-4.4 4.7-7 11.5-7 19.8v445c0 8.3 2.6 15.1 7 19.8l232-242.3L32.5 13.7z"/>
+                                    <path fill="#FBBC04" d="M336.8 322.2l-72.3-73.9 72.3-73.9 83.2 47.4c23.7 13.5 23.7 35.6 0 49.1l-83.2 47.4z"/>
+                                    <path fill="#EA4335" d="M336.8 322.2L264.5 248.3 32.5 498.3c7.8 8.3 20.6 9.3 34.6 1.4l269.7-177.5z"/>
+                                    <path fill="#34A853" d="M336.8 174.4L67.1 22.3c-14-7.9-26.8-6.9-34.6 1.4l232 224.6 72.3-73.9z"/>
+                                </svg>
+                                <span><small>Get it on</small><strong>Google Play</strong></span>
+                            </a>
+                            <a href="policy/smart-money/privacy-policy.html" class="link">Privacy policy</a>
                         </div>
                     </div>
+                </article>
+
+                <!-- Ascend -->
+                <article class="app-card">
+                    <img src="assets/ascend/feature_graphic_1024x500.png" alt="Ascend: Quit Porn Tracker" class="app-banner" loading="lazy">
+                    <div class="app-body">
+                        <div class="app-title">
+                            <img src="assets/ascend/icon_512.png" alt="" class="app-icon">
+                            <div>
+                                <h3>Ascend</h3>
+                                <div class="app-meta"><span class="live">Live</span><span>·</span><span>Health &amp; self-control</span></div>
+                            </div>
+                        </div>
+                        <p class="app-pitch">A private quit-porn streak tracker with a live counter, a panic button, daily quests and badges.</p>
+                        <ul class="points">
+                            <li>No account: your streak and journal stay on your phone</li>
+                            <li>Panic button with guided breathing</li>
+                            <li>Journey map, weekly reports and monthly recaps</li>
+                        </ul>
+                        <div class="app-actions">
+                            <a href="https://play.google.com/store/apps/details?id=com.ascend.streak" target="_blank" rel="noopener noreferrer" class="btn btn-play">
+                                <svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true">
+                                    <path fill="#4285F4" d="M32.5 13.7c-4.4 4.7-7 11.5-7 19.8v445c0 8.3 2.6 15.1 7 19.8l232-242.3L32.5 13.7z"/>
+                                    <path fill="#FBBC04" d="M336.8 322.2l-72.3-73.9 72.3-73.9 83.2 47.4c23.7 13.5 23.7 35.6 0 49.1l-83.2 47.4z"/>
+                                    <path fill="#EA4335" d="M336.8 322.2L264.5 248.3 32.5 498.3c7.8 8.3 20.6 9.3 34.6 1.4l269.7-177.5z"/>
+                                    <path fill="#34A853" d="M336.8 174.4L67.1 22.3c-14-7.9-26.8-6.9-34.6 1.4l232 224.6 72.3-73.9z"/>
+                                </svg>
+                                <span><small>Get it on</small><strong>Google Play</strong></span>
+                            </a>
+                            <a href="policy/ascend/privacy-policy.html" class="link">Privacy policy</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="philosophy" class="promise">
+            <div>
+                <span class="icon">🔒</span>
+                <div>
+                    <h3>No accounts</h3>
+                    <p>Open the app and start. We never ask you to sign up.</p>
                 </div>
             </div>
-
-            <!-- Feature Graphic Banner -->
-            <div class="feature-banner-wrapper">
-                <img src="assets/feature_graphic_1024x500.png" alt="Smart Money AI Feature Graphic" class="feature-banner">
-            </div>
-
-            <p class="app-pitch">
-                A CRED-inspired, fully offline personal wealth and expense tracker tailored specifically for the Indian banking and UPI ecosystem. Parses transaction SMS alerts reliably on-device across all Android devices, performs real-time semantic categorization using a local <strong>TinyBERT NLP model</strong>, and organizes digital vaults with zero server dependencies.
-            </p>
-
-            <!-- App Screenshots Showcase -->
-            <div class="screenshots-grid">
-                <div class="screenshot-card">
-                    <img src="assets/screenshot_1.png" alt="Smart Money AI Dashboard & Analytics" class="screenshot-img">
-                    <div class="screenshot-caption">Intuitive OLED Dashboard & Transaction Ledger</div>
-                </div>
-                <div class="screenshot-card">
-                    <img src="assets/screenshot_2.png" alt="Smart Money AI Spending Breakdown" class="screenshot-img">
-                    <div class="screenshot-caption">Visual Spending Categorization & Vault Tracking</div>
+            <div>
+                <span class="icon">📱</span>
+                <div>
+                    <h3>Your data stays with you</h3>
+                    <p>Your records live on your phone, not on our servers.</p>
                 </div>
             </div>
+            <div>
+                <span class="icon">🤝</span>
+                <div>
+                    <h3>Honest pricing</h3>
+                    <p>Apps are free, paid for by ads or an optional upgrade. We never sell your data.</p>
+                </div>
+            </div>
+        </section>
 
-            <!-- Action Buttons -->
-            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; align-items: center;">
-                <a href="https://play.google.com/store/apps/details?id=com.expensemanagerai" target="_blank" rel="noopener noreferrer" class="btn btn-playstore">
-                    <svg width="22" height="22" viewBox="0 0 512 512">
-                        <path fill="#4285F4" d="M32.5 13.7c-4.4 4.7-7 11.5-7 19.8v445c0 8.3 2.6 15.1 7 19.8l232-242.3L32.5 13.7z"/>
-                        <path fill="#FBBC04" d="M336.8 322.2l-72.3-73.9 72.3-73.9 83.2 47.4c23.7 13.5 23.7 35.6 0 49.1l-83.2 47.4z"/>
-                        <path fill="#EA4335" d="M336.8 322.2L264.5 248.3 32.5 498.3c7.8 8.3 20.6 9.3 34.6 1.4l269.7-177.5z"/>
-                        <path fill="#34A853" d="M336.8 174.4L67.1 22.3c-14-7.9-26.8-6.9-34.6 1.4l232 224.6 72.3-73.9z"/>
-                    </svg>
-                    <div style="text-align: left; line-height: 1.15;">
-                        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; display: block; font-weight: 600;">GET IT ON</span>
-                        <span style="font-size: 1.05rem; font-weight: 800;">Google Play</span>
+        <section id="pipeline">
+            <div class="section-head">
+                <div>
+                    <h2>Coming next</h2>
+                    <p>What we're working on now.</p>
+                </div>
+            </div>
+            <div class="next">
+                <div class="next-item">
+                    <div class="row"><span class="emoji">🛡️</span><span class="tag">In progress</span></div>
+                    <h3>Private Vault</h3>
+                    <p>An encrypted locker for notes, passwords and documents, with no cloud sync.</p>
+                </div>
+                <div class="next-item">
+                    <div class="row"><span class="emoji">⚡</span><span class="tag">In design</span></div>
+                    <h3>Zenith Focus</h3>
+                    <p>A calm daily routine planner and deep-work timer.</p>
+                </div>
+                <div class="next-item">
+                    <div class="row"><span class="emoji">🧹</span><span class="tag">Idea</span></div>
+                    <h3>Pure Cleaner</h3>
+                    <p>An honest storage cleaner with no fake boosters and no ad SDKs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog">
+            <div class="section-head">
+                <div>
+                    <h2>From the blog</h2>
+                    <p>How we build private apps.</p>
+                </div>
+                <a href="blog/" class="link">All articles →</a>
+            </div>
+            <div class="posts">
+                <a href="blog/smart-money-ai-best-offline-expense-tracker-india.html" class="post">
+                    <img src="assets/blog/blog_hero_privacy_expense_tracker.png" alt="" loading="lazy">
+                    <div class="post-body">
+                        <div class="post-meta">Product · 9 min read</div>
+                        <h3>Smart Money AI: The Best Offline Expense Tracker for India</h3>
                     </div>
                 </a>
-                <a href="policy/smart-money/privacy-policy.html" class="btn btn-secondary">
-                    <span>Read Privacy Policy</span>
+                <a href="blog/how-smart-money-ai-parses-sms-with-zero-cloud-telemetry.html" class="post">
+                    <img src="assets/blog/blog_hero_notification_ai.png" alt="" loading="lazy">
+                    <div class="post-body">
+                        <div class="post-meta">Engineering · 8 min read</div>
+                        <h3>How Smart Money AI Parses Bank SMS With Zero Cloud Telemetry</h3>
+                    </div>
+                </a>
+                <a href="blog/guide-to-tracking-upi-credit-card-expenses-privately.html" class="post">
+                    <img src="assets/blog/category_breakdown_screen.png" alt="" loading="lazy">
+                    <div class="post-body">
+                        <div class="post-meta">Guide · 7 min read</div>
+                        <h3>The Guide to Tracking UPI, Credit Cards &amp; Banks Privately in 2026</h3>
+                    </div>
                 </a>
             </div>
         </section>
 
-        <!-- Upcoming Apps Pipeline -->
-        <div id="pipeline" class="section-header">
-            <div>
-                <h2 class="section-title">In Active Development</h2>
-                <p class="section-subtitle">We are expanding the Dream Apps Labs suite with new utility apps.</p>
-            </div>
-            <span class="status-badge-pipeline">● Future Releases</span>
-        </div>
-
-        <section class="pipeline-grid">
-
-            <!-- Ascend Streak Tracker Card -->
-            <div class="pipeline-card">
+        <footer id="compliance">
+            <div class="footer-grid">
                 <div>
-                    <div class="pipeline-top">
-                        <div class="pipeline-icon">⛰️</div>
-                        <span class="status-badge-pipeline">In Testing</span>
-                    </div>
-                    <h4>Ascend: Private Streak Tracker</h4>
-                    <p class="pipeline-desc">
-                        A quit-porn and self-control streak tracker with a live counter, panic button with guided breathing, daily quests, ranks and badges. No account: your streak and journal never leave your phone. The free version shows Google ads; Ascend Pro removes them.
-                    </p>
-                    <p class="pipeline-desc"><a href="policy/ascend/privacy-policy.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">Read the Ascend Privacy Policy →</a></p>
+                    <a href="./" class="brand" style="margin-bottom: 12px;">
+                        <span class="brand-mark">D</span>
+                        <span>Dream Apps Labs</span>
+                    </a>
+                    <p>An independent software studio run by Shivam, an individual developer in India.</p>
                 </div>
-                <div class="tag-pill-row">
-                    <span class="mono-pill">No Account</span>
-                    <span class="mono-pill">On-Device Journal</span>
-                    <span class="mono-pill">Ad-Supported · Pro Ad-Free</span>
-                </div>
-            </div>
-
-            <!-- Vault App Card -->
-            <div class="pipeline-card">
                 <div>
-                    <div class="pipeline-top">
-                        <div class="pipeline-icon">🛡️</div>
-                        <span class="status-badge-pipeline">In Pipeline</span>
-                    </div>
-                    <h4>Private Vault & Secure Notes</h4>
-                    <p class="pipeline-desc">
-                        A zero-knowledge encrypted digital locker for sensitive credentials, document scans, and personal notes. Backed directly by Android Hardware Keystore and biometric auth with zero cloud sync exposure.
-                    </p>
+                    <h4>Apps</h4>
+                    <ul>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.expensemanagerai" target="_blank" rel="noopener noreferrer">Smart Money AI</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.ascend.streak" target="_blank" rel="noopener noreferrer">Ascend</a></li>
+                        <li><a href="blog/">Blog</a></li>
+                    </ul>
                 </div>
-                <div class="tag-pill-row">
-                    <span class="mono-pill">Hardware Keystore</span>
-                    <span class="mono-pill">Biometrics</span>
-                    <span class="mono-pill">Zero-Knowledge</span>
-                </div>
-            </div>
-
-            <!-- Zenith Habit & Focus App Card -->
-            <div class="pipeline-card">
                 <div>
-                    <div class="pipeline-top">
-                        <div class="pipeline-icon">⚡</div>
-                        <span class="status-badge-pipeline">In Design</span>
-                    </div>
-                    <h4>Zenith Focus & Routine Engine</h4>
-                    <p class="pipeline-desc">
-                        A distraction-free daily routine and mindful deep-work timer. Crafted without ads, telemetry, or social clutter to help you build lasting habits in quiet clarity.
-                    </p>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="policy/smart-money/privacy-policy.html">Smart Money AI privacy</a></li>
+                        <li><a href="policy/ascend/privacy-policy.html">Ascend privacy</a></li>
+                        <li><a href="policy/ascend/terms.html">Ascend terms</a></li>
+                    </ul>
                 </div>
-                <div class="tag-pill-row">
-                    <span class="mono-pill">Offline-First</span>
-                    <span class="mono-pill">Zero Ads</span>
-                    <span class="mono-pill">OLED Minimalist</span>
-                </div>
-            </div>
-
-            <!-- Device Health / Cleaner Card -->
-            <div class="pipeline-card">
                 <div>
-                    <div class="pipeline-top">
-                        <div class="pipeline-icon">🧹</div>
-                        <span class="status-badge-pipeline">Concept</span>
-                    </div>
-                    <h4>Pure Cleaner & Storage Analyzer</h4>
-                    <p class="pipeline-desc">
-                        A lightweight, transparent storage and duplicate file cleaner that operates completely locally without background battery drain, misleading booster tricks, or ad SDKs.
-                    </p>
-                </div>
-                <div class="tag-pill-row">
-                    <span class="mono-pill">No Ad Networks</span>
-                    <span class="mono-pill">Local Storage Scan</span>
-                    <span class="mono-pill">Battery-Safe</span>
+                    <h4>Developer &amp; support</h4>
+                    <ul>
+                        <li>Merchant: Shivam (Individual Developer)</li>
+                        <li>Brand: Dream Apps Labs · India</li>
+                        <li><a href="mailto:dreamapps1947@gmail.com">dreamapps1947@gmail.com</a></li>
+                    </ul>
                 </div>
             </div>
-
-        </section>
-
-        <!-- Philosophy Section -->
-        <div id="philosophy" class="section-header">
-            <div>
-                <h2 class="section-title">Smart Money AI Privacy Philosophy</h2>
-                <p class="section-subtitle">The principles Smart Money AI is built on. Every app has its own privacy policy describing exactly what it collects.</p>
-            </div>
-        </div>
-
-        <section class="pillars-grid">
-            <div class="pillar-card">
-                <div class="pillar-icon">🔒</div>
-                <h4>Zero-Cloud Storage</h4>
-                <p>All data stays securely inside local Room SQLite databases on your device. We operate zero cloud servers, customer accounts, or backend telemetry pipelines.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon">⚡</div>
-                <h4>Local On-Device AI</h4>
-                <p>When our applications leverage machine learning, models run directly on your hardware with ultra-low latency, zero network traffic, and no cloud dependency.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon">🛡️</div>
-                <h4>Strict Privacy Filtering</h4>
-                <p>We filter incoming SMS strictly on-device, processing only verified bank and merchant sender codes while immediately discarding all personal messages and OTPs with zero cloud transmission.</p>
-            </div>
-            <div class="pillar-card">
-                <div class="pillar-icon">💾</div>
-                <h4>Encrypted Backups</h4>
-                <p>Optional backup syncing connects directly to your personal Google Drive with client-side AES-256 encryption. We never hold your decryption keys.</p>
-            </div>
-        </section>
-
-        <!-- Studio Commitment Banner -->
-        <section class="studio-banner">
-            <div>
-                <h3>A Studio Dedicated to Honest Software</h3>
-                <p>We are upfront about how each app is funded. Smart Money AI is supported by optional lifetime passes, never by monetizing personal information. Other apps may show ads with an ad-free upgrade, and each app's privacy policy spells out exactly what it collects.</p>
-            </div>
-            <a href="mailto:dreamapps1947@gmail.com" class="btn btn-primary">
-                <span>Get in Touch with Shivam</span>
-                <span>→</span>
-            </a>
-        </section>
-
-        <!-- Blog & Technical Insights Showcase -->
-        <div id="blog" class="section-header">
-            <div>
-                <h2 class="section-title">Engineering & Architecture Blog</h2>
-                <p class="section-subtitle">Deep dives into on-device AI, financial privacy, zero-cloud architecture, and Android performance.</p>
-            </div>
-            <a href="blog/" class="mono-pill" style="text-decoration: none; color: var(--accent-blue);">View All Articles →</a>
-        </div>
-
-        <section class="blog-preview-grid">
-            
-            <!-- Blog Card 1 -->
-            <a href="blog/smart-money-ai-best-offline-expense-tracker-india.html" class="blog-preview-card">
-                <img src="assets/blog/blog_hero_privacy_expense_tracker.png" alt="Smart Money AI Best Offline Expense Tracker" class="blog-preview-img">
-                <div class="blog-preview-body">
-                    <div class="blog-preview-meta">
-                        <span class="blog-pill-tag">Product Deep Dive</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">9 min read</span>
-                    </div>
-                    <h3 class="blog-preview-title">Smart Money AI: The Best Offline Expense Tracker for India (Zero Cloud Telemetry)</h3>
-                    <p class="blog-preview-desc">
-                        Why Indian users are switching to zero-cloud money managers. Discover how Smart Money AI delivers CRED-inspired financial luxury with 100% on-device SMS AI and zero server telemetry.
-                    </p>
-                    <div class="blog-preview-footer">
-                        <span>By Shivam • Oct 2026</span>
-                        <span class="blog-read-btn">Read Story →</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Blog Card 2 -->
-            <a href="blog/how-smart-money-ai-parses-sms-with-zero-cloud-telemetry.html" class="blog-preview-card">
-                <img src="assets/blog/blog_hero_notification_ai.png" alt="How Smart Money AI Parses SMS With Zero Cloud Telemetry" class="blog-preview-img">
-                <div class="blog-preview-body">
-                    <div class="blog-preview-meta">
-                        <span class="blog-pill-tag" style="background: rgba(56, 189, 248, 0.1); color: var(--accent-blue); border-color: rgba(56, 189, 248, 0.25);">Architecture</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">8 min read</span>
-                    </div>
-                    <h3 class="blog-preview-title">How Smart Money AI Parses Bank SMS With Zero Cloud Telemetry</h3>
-                    <p class="blog-preview-desc">
-                        An engineering look into why notification listeners fail on Android OEMs, how on-device TinyBERT ONNX parses bank SMS reliably, and how personal texts stay 100% private.
-                    </p>
-                    <div class="blog-preview-footer">
-                        <span>By Shivam • Oct 2026</span>
-                        <span class="blog-read-btn">Read Deep Dive →</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Blog Card 3 -->
-            <a href="blog/guide-to-tracking-upi-credit-card-expenses-privately.html" class="blog-preview-card">
-                <img src="assets/blog/category_breakdown_screen.png" alt="Guide to Tracking UPI Expenses Privately" class="blog-preview-img">
-                <div class="blog-preview-body">
-                    <div class="blog-preview-meta">
-                        <span class="blog-pill-tag" style="background: rgba(129, 140, 248, 0.1); color: var(--accent-purple); border-color: rgba(129, 140, 248, 0.25);">Financial Strategy</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">7 min read</span>
-                    </div>
-                    <h3 class="blog-preview-title">The Ultimate Guide to Tracking UPI, Credit Cards & Banks Privately in 2026</h3>
-                    <p class="blog-preview-desc">
-                        A practical playbook to master multi-account money management across HDFC, SBI, ICICI, and daily UPI QR codes without manual bookkeeping fatigue.
-                    </p>
-                    <div class="blog-preview-footer">
-                        <span>By Shivam • Oct 2026</span>
-                        <span class="blog-read-btn">Read Guide →</span>
-                    </div>
-                </div>
-            </a>
-
-        </section>
-
-        <!-- Compliance & Merchant Section -->
-        <div id="compliance" class="section-header">
-            <div>
-                <h2 class="section-title">Merchant & Developer Details</h2>
-                <p class="section-subtitle">Official entity disclosures and Google Play compliance information.</p>
-            </div>
-        </div>
-
-        <section class="compliance-section">
-            <h3>Developer & Merchant Disclosure</h3>
-            <p style="color: var(--text-secondary); max-width: 800px; margin-bottom: 24px;">
-                Dream Apps Labs is an independent software studio owned and operated by Shivam, an individual developer based in India. All mobile application development, payment processing, customer support, and software releases are conducted under this legal individual entity.
-            </p>
-
-            <div class="compliance-grid">
-                <div class="compliance-item">
-                    <strong>Merchant Legal Name</strong>
-                    Shivam (Individual Developer)
-                </div>
-                <div class="compliance-item">
-                    <strong>Operating Brand</strong>
-                    Dream Apps Labs
-                </div>
-                <div class="compliance-item">
-                    <strong>Developer Location</strong>
-                    India
-                </div>
-                <div class="compliance-item">
-                    <strong>Support & Grievances</strong>
-                    <a href="mailto:dreamapps1947@gmail.com" style="color: var(--accent-blue); text-decoration: none;">dreamapps1947@gmail.com</a>
-                </div>
-            </div>
-
-            <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--card-border);">
-                <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--accent-emerald); margin-bottom: 10px;">
-                    Terms of Service & Purchases
-                </h4>
-                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
-                    Optional in-app digital purchases and lifetime passes for <em>Smart Money AI</em> and future applications are processed strictly through the Google Play Billing system. Standard Google Play refund policies apply. To request a cancellation or refund, manage your purchases inside Google Play Order History or email us at <a href="mailto:dreamapps1947@gmail.com" style="color: var(--accent-blue); text-decoration: none;">dreamapps1947@gmail.com</a>.
-                </p>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="footer-brand">
-                <div class="logo" style="font-size: 1.2rem;">Dream Apps<span> Labs</span></div>
-                <div style="font-size: 0.82rem; color: var(--text-muted);">&copy; 2026 Dream Apps Labs (Proprietor: Shivam). All rights reserved.</div>
-            </div>
-
-            <div class="footer-links">
-                <a href="#apps">Apps Suite</a>
-                <a href="blog/">Blog</a>
-                <a href="#pipeline">In Development</a>
-                <a href="policy/smart-money/privacy-policy.html">Privacy Policy</a>
-                <a href="mailto:dreamapps1947@gmail.com">Contact Support</a>
+            <div class="footer-note">
+                <p>In-app purchases are processed by Google Play Billing, and Google Play's refund policy applies. To cancel or ask for a refund, use your Google Play order history or email <a href="mailto:dreamapps1947@gmail.com">dreamapps1947@gmail.com</a>.</p>
+                <p>&copy; 2026 Dream Apps Labs (Proprietor: Shivam). All rights reserved.</p>
             </div>
         </footer>
 
     </div>
-
 </body>
 </html>
